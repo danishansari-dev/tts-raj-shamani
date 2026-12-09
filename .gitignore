@@ -1,0 +1,39 @@
+# Virtual environments & caches
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Large media & model weights (track manifests and metadata, not raw binaries)
+dataset/raw/
+dataset/processed/
+dataset/rejected/
+checkpoints/
+outputs/
+*.wav
+*.mp3
+*.mp4
+*.mkv
+*.webm
+*.m4a
+*.safetensors
+*.pth
+*.pt
+*.ckpt
+*.bin
+*.zip
+
+# Logs & temporary artifacts
+experiments/*/logs/
+experiments/*/tb/
+*.log
+.DS_Store
+Thumbs.db
