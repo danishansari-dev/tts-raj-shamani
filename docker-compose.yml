@@ -1,0 +1,18 @@
+services:
+  tts-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: raj-shamani-tts-studio
+    ports:
+      - "8000:8000"
+    environment:
+      - TTS_REMOTE_WORKER_URL=${TTS_REMOTE_WORKER_URL:-}
+      - HF_HOME=/app/.cache/huggingface
+      - TORCH_HOME=/app/.cache/torch
+    volumes:
+      - ./checkpoints:/app/checkpoints
+      - ./outputs:/app/outputs
+      - ./configs:/app/configs
+      - ./experiments:/app/experiments
+    restart: unless-stopped
