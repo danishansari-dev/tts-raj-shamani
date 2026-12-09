@@ -1,0 +1,14 @@
+{
+  "experiment": "voxcpm2_raj_lora",
+  "return_code": 0,
+  "elapsed_sec": 10946.23,
+  "gpu": {
+    "cuda_available": true,
+    "device_name": "Tesla T4",
+    "vram_gb": 14.56,
+    "cuda_version": "13.0",
+    "bf16_supported": true
+  },
+  "config_file": "/kaggle/working/tts-raj-shamani/experiments/voxcpm2_raj_lora/resolved_training_config.yaml",
+  "save_path": "/kaggle/working/tts-raj-shamani/checkpoints/voxcpm2_raj_lora"
+}

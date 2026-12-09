@@ -1,0 +1,26 @@
+{
+  "total_sources": 657,
+  "total_catalog_hours": 886.71,
+  "downloaded_hours": 2.89,
+  "download_status_counts": {
+    "downloaded": 11,
+    "pending": 639,
+    "skipped_duplicate": 2,
+    "skipped_needs_clearance": 5
+  },
+  "rights_status_counts": {
+    "authorized_written_permission": 652,
+    "needs_third_party_clearance": 5
+  },
+  "language_counts": {
+    "English": 406,
+    "Hinglish": 250,
+    "Hindi": 1
+  },
+  "other_speakers_counts": {
+    "No": 41,
+    "Unknown": 3,
+    "Yes": 613
+  },
+  "duplicate_count": 2
+}

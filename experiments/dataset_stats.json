@@ -1,0 +1,124 @@
+{
+  "total_duration_sec": 13849.99,
+  "total_duration_minutes": 230.83,
+  "total_duration_hours": 3.847,
+  "num_segments": 884,
+  "avg_duration_sec": 15.67,
+  "min_duration_sec": 3.02,
+  "max_duration_sec": 24.98,
+  "language_counts": {
+    "English": 707,
+    "Hinglish": 143,
+    "Hindi": 32,
+    "ur": 2
+  },
+  "language_minutes": {
+    "English": 182.18,
+    "Hindi": 7.03,
+    "Hinglish": 41.14,
+    "ur": 0.49
+  },
+  "source_counts": {
+    "RSS_FO297": 118,
+    "RSS_FO153": 107,
+    "RSS_EP032": 95,
+    "RSS_EP003": 42,
+    "RSS_Buzzsprout-77436": 39,
+    "RSS_EP001": 35,
+    "RSS_FO435": 29,
+    "RSS_EP020": 28,
+    "RSS_EP022": 28,
+    "RSS_EP004": 27,
+    "RSS_Buzzsprout-50622": 26,
+    "RSS_EP025": 26,
+    "RSS_Buzzsprout-53359": 26,
+    "RSS_EP023": 25,
+    "RSS_EP033": 25,
+    "RSS_EP007": 23,
+    "RSS_EP031": 20,
+    "RSS_EP008": 19,
+    "RSS_Buzzsprout-52295": 18,
+    "RSS_Buzzsprout-51136": 18,
+    "RSS_Buzzsprout-52270": 17,
+    "RSS_EP006": 15,
+    "RSS_EP005": 15,
+    "RSS_EP028": 14,
+    "RSS_EP029": 12,
+    "RSS_EP024": 11,
+    "RSS_Buzzsprout-74414": 8,
+    "RSS_Buzzsprout-72534": 6,
+    "RSS_Buzzsprout-74097": 5,
+    "RSS_EP030": 5,
+    "RSS_EP027": 1,
+    "RSS_EP010": 1
+  },
+  "source_minutes": {
+    "RSS_Buzzsprout-50622": 7.32,
+    "RSS_Buzzsprout-51136": 4.9,
+    "RSS_Buzzsprout-52270": 4.21,
+    "RSS_Buzzsprout-52295": 4.94,
+    "RSS_Buzzsprout-53359": 7.48,
+    "RSS_Buzzsprout-72534": 2.31,
+    "RSS_Buzzsprout-74097": 1.4,
+    "RSS_Buzzsprout-74414": 2.31,
+    "RSS_Buzzsprout-77436": 10.3,
+    "RSS_EP001": 9.4,
+    "RSS_EP003": 10.09,
+    "RSS_EP004": 6.7,
+    "RSS_EP005": 4.41,
+    "RSS_EP006": 4.77,
+    "RSS_EP007": 4.79,
+    "RSS_EP008": 5.92,
+    "RSS_EP010": 0.26,
+    "RSS_EP020": 6.22,
+    "RSS_EP022": 8.2,
+    "RSS_EP023": 8.06,
+    "RSS_EP024": 3.21,
+    "RSS_EP025": 7.55,
+    "RSS_EP027": 0.29,
+    "RSS_EP028": 4.22,
+    "RSS_EP029": 3.14,
+    "RSS_EP030": 1.43,
+    "RSS_EP031": 5.02,
+    "RSS_EP032": 24.03,
+    "RSS_EP033": 7.76,
+    "RSS_FO153": 29.75,
+    "RSS_FO297": 23.73,
+    "RSS_FO435": 6.7
+  },
+  "sample_rates": {
+    "48000": 884
+  },
+  "quality_counts": {
+    "high": 784,
+    "medium": 100
+  },
+  "mean_speaker_similarity": 0.6869,
+  "min_speaker_similarity": 0.5514,
+  "mean_snr_db": 35.48,
+  "transcript_completeness_pct": 100.0,
+  "duplicate_pct": 0.11,
+  "rejected_pct": 39.64,
+  "rejection_reasons": {
+    "wrong_speaker": 487,
+    "duration_too_short": 137,
+    "other_speaker_or_overlap": 116,
+    "low_snr": 4,
+    "duplicate_segment": 2
+  },
+  "splits": {
+    "train": {
+      "segments": 671,
+      "minutes": 183.08
+    },
+    "validation": {
+      "segments": 118,
+      "minutes": 23.73
+    },
+    "test": {
+      "segments": 95,
+      "minutes": 24.03
+    }
+  },
+  "review_queue_transcripts": 9
+}
