@@ -57,12 +57,36 @@ export interface ExperimentSummary {
 }
 
 /**
+ * Parse FastAPI error payloads into human-readable messages.
+ * @param res - Failed HTTP response object.
+ * @param fallback - Fallback message if body cannot be parsed.
+ * @returns Clean error message string.
+ */
+async function extractErrorMessage(res: Response, fallback: string): Promise<string> {
+  try {
+    const text = await res.text();
+    if (!text) return `${fallback} (${res.status})`;
+    const parsed = JSON.parse(text) as { detail?: unknown; message?: string };
+    if (typeof parsed.detail === "string") return parsed.detail;
+    if (Array.isArray(parsed.detail)) {
+      return parsed.detail
+        .map((item: { msg?: string; loc?: unknown[] }) => item.msg || JSON.stringify(item))
+        .join("; ");
+    }
+    if (typeof parsed.message === "string") return parsed.message;
+    return text;
+  } catch {
+    return `${fallback} (${res.status})`;
+  }
+}
+
+/**
  * Fetch API health and active model/LoRA worker status.
  * @returns Backend health and adapter availability metadata.
  */
 export async function fetchHealth(): Promise<HealthResponse> {
   const res = await fetch("/health");
-  if (!res.ok) throw new Error(`Health check failed (${res.status})`);
+  if (!res.ok) throw new Error(await extractErrorMessage(res, "Health check failed"));
   return res.json();
 }
 
@@ -72,7 +96,7 @@ export async function fetchHealth(): Promise<HealthResponse> {
  */
 export async function fetchExperimentsSummary(): Promise<ExperimentSummary> {
   const res = await fetch("/experiments/summary");
-  if (!res.ok) throw new Error(`Failed loading experiment summary (${res.status})`);
+  if (!res.ok) throw new Error(await extractErrorMessage(res, "Failed loading experiment summary"));
   return res.json();
 }
 
@@ -93,7 +117,7 @@ export async function submitSynthesis(payload: {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
-  if (!res.ok) throw new Error(await res.text());
+  if (!res.ok) throw new Error(await extractErrorMessage(res, "Synthesis request failed"));
   return res.json();
 }
 
@@ -117,7 +141,7 @@ export async function submitBatchSynthesis(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ items }),
   });
-  if (!res.ok) throw new Error(await res.text());
+  if (!res.ok) throw new Error(await extractErrorMessage(res, "Batch synthesis failed"));
   return res.json();
 }
 
@@ -151,7 +175,7 @@ export async function regenerateJobParagraph(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ paragraph_idx: paragraphIdx, text, seed }),
   });
-  if (!res.ok) throw new Error(await res.text());
+  if (!res.ok) throw new Error(await extractErrorMessage(res, "Paragraph regeneration failed"));
   return res.json();
 }
 
