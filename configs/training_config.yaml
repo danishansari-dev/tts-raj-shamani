@@ -1,0 +1,51 @@
+# VoxCPM2 LoRA fine-tuning configuration
+# Aligned with OpenBMB/VoxCPM conf/voxcpm_v2/voxcpm_finetune_lora.yaml
+
+pretrained_path: "openbmb/VoxCPM2"
+train_manifest: "dataset/splits/voxcpm_train.jsonl"
+val_manifest: "dataset/splits/voxcpm_val.jsonl"
+
+# CRITICAL: VoxCPM2 AudioVAE encoder expects 16000 Hz; decoder outputs 48000 Hz.
+# Never set sample_rate to 48000 here or latent lengths will misalign 3x.
+sample_rate: 16000
+out_sample_rate: 48000
+
+# Default LoRA memory profile (~20 GB VRAM on L4/A10G/RTX 4090)
+# For 16 GB T4 smoke testing, reduce max_batch_tokens to 2048-4096 and batch_size to 1.
+batch_size: 1
+grad_accum_steps: 16
+num_workers: 4
+preprocessing_num_workers: 4
+num_iters: 1500
+max_steps: 1500
+log_interval: 10
+valid_interval: 250
+save_interval: 250
+learning_rate: 0.0001
+weight_decay: 0.01
+warmup_steps: 100
+max_batch_tokens: 4096
+max_grad_norm: 1.0
+
+save_path: "checkpoints/voxcpm2_raj_lora"
+tensorboard: "experiments/voxcpm2_raj_lora/tb"
+
+lambdas:
+  loss/diff: 1.0
+  loss/stop: 1.0
+
+lora:
+  enable_lm: true
+  enable_dit: true
+  enable_proj: false
+  r: 32
+  alpha: 32
+  dropout: 0.05
+
+# Distribution metadata
+hf_model_id: "openbmb/VoxCPM2"
+distribute: true
+
+# Reproducibility metadata (read by wrapper launcher)
+seed: 42
+ref_audio_mix_ratio: 0.40

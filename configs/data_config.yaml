@@ -1,0 +1,63 @@
+# Data collection, audio processing, speaker isolation, and transcription configuration
+
+project:
+  name: raj-shamani-tts
+  target_speaker: "Raj Shamani"
+  consent_verified: true
+
+collection:
+  manifest_path: "dataset/source_manifest.csv"
+  raw_dir: "dataset/raw"
+  processed_dir: "dataset/processed"
+  rejected_dir: "dataset/rejected"
+  audio_format: "wav"
+  raw_sample_rate: 48000
+  channels: 1
+  min_duration_sec: 30
+  max_downloads_per_run: 20
+
+audio_processing:
+  target_sample_rate: 48000
+  voxcpm_encoder_sample_rate: 16000
+  target_lufs: -23.0
+  peak_limit_db: -1.0
+  min_segment_sec: 3.0
+  max_segment_sec: 25.0
+  max_trailing_silence_sec: 0.4
+  min_snr_db: 15.0
+  max_music_energy_ratio: 0.35
+  clipping_threshold: 0.99
+  max_clipping_ratio: 0.005
+
+diarization:
+  vad_backend: "silero"
+  diarization_backend: "pyannote"
+  speaker_embedding_model: "speechbrain/spkrec-ecapa-voxceleb"
+  similarity_accept_threshold: 0.55
+  similarity_review_threshold: 0.40
+  overlap_margin_sec: 0.15
+
+transcription:
+  backend: "faster-whisper"
+  # Empirical benchmark on Hinglish clips: large-v3 preserves Devanagari+English code-switching
+  # accurately, whereas medium suffers script hallucinations and large-v3-turbo silently translates Hindi to English.
+  model_size: "large-v3"
+  compute_type: "int8"
+  beam_size: 2
+  # Bounded fallback prevents 6-pass latency spikes on noisy edge clips; weak clips get caught by confidence gating.
+  temperature:
+    - 0.0
+    - 0.2
+  review_confidence_threshold: -0.45
+  supported_languages:
+    - "en"
+    - "hi"
+
+splits:
+  metadata_csv: "dataset/metadata.csv"
+  splits_dir: "dataset/splits"
+  train_ratio: 0.80
+  val_ratio: 0.10
+  test_ratio: 0.10
+  split_by: "source_id"
+  random_seed: 42

@@ -1,0 +1,75 @@
+# Fixed evaluation test set across all 9 required scenarios (used identically across all experiments)
+
+prompts:
+  - id: en_short_01
+    category: short_english
+    language: English
+    text: "Consistency beats intensity every single time you build something meaningful."
+
+  - id: en_short_02
+    category: short_english
+    language: English
+    text: "Most people overestimate what they can do in one week and underestimate what happens in five years."
+
+  - id: en_long_01
+    category: long_english
+    language: English
+    text: "When you start a company from scratch in a small town, nobody hands you a playbook or introduces you to venture investors. You learn distribution by knocking on doors, listening to why customers say no, and refining your product every single evening until the value becomes impossible to ignore."
+
+  - id: hi_01
+    category: hindi
+    language: Hindi
+    text: "अगर आप अपने काम में ईमानदारी और धैर्य रखते हैं, तो धीरे-धीरे हर मुश्किल रास्ता आसान हो जाता है।"
+
+  - id: hi_02
+    category: hindi
+    language: Hindi
+    text: "आज की बातचीत में हम समझेंगे कि छोटे शहरों के युवा बिना बड़े संसाधनों के भी अपना व्यापार कैसे शुरू कर सकते हैं।"
+
+  - id: hinglish_01
+    category: hinglish
+    language: Hinglish
+    text: "यार, जब आप अपना पहला startup launch करते हो, तो initial six months में revenue से ज़्यादा customer feedback matter करता है।"
+
+  - id: hinglish_02
+    category: hinglish
+    language: Hinglish
+    text: "Podcast industry में authenticity सबसे बड़ा unfair advantage है, क्योंकि audience हर fake reaction को तुरंत पकड़ लेती है।"
+
+  - id: tech_01
+    category: technical_terminology
+    language: English
+    text: "Low-rank adaptation freezes the two-billion-parameter transformer backbone and injects trainable matrices into attention and diffusion layers, cutting GPU VRAM usage below twenty gigabytes."
+
+  - id: tech_02
+    category: technical_terminology
+    language: Hinglish
+    text: "Modern SaaS businesses में net dollar retention, customer acquisition cost, और gross margin को quarter-over-quarter track करना ज़रूरी होता है।"
+
+  - id: question_01
+    category: questions
+    language: English
+    text: "What was the single hardest decision you made right before your business turned profitable, and would you make it again today?"
+
+  - id: question_02
+    category: questions
+    language: Hinglish
+    text: "क्या आपको लगता है कि अगले पांच सालों में artificial intelligence India के हर छोटे creator की workflow बदल देगी?"
+
+  - id: numbers_dates_01
+    category: numbers_and_dates
+    language: English
+    text: "Between April 15, 2021 and December 8, 2026, recurring revenue grew by 247.5 percent from 12,500 dollars to over 43,400 dollars per month."
+
+  - id: story_01
+    category: storytelling
+    language: Hinglish
+    text: "मैं सोलह साल का था जब मैंने पहली बार अपने पिता की दुकान पर बैठकर हिसाब समझना शुरू किया। उस दिन बारिश बहुत तेज़ थी, एक भी ग्राहक नहीं आया, लेकिन मैंने पहली बार सीखा कि व्यापार में धैर्य की कीमत क्या होती है।"
+
+  - id: youtube_longform_01
+    category: long_form_youtube
+    language: Hinglish
+    text: |
+      Welcome back to the channel. आज हम एक ऐसे topic पर बात करने वाले हैं जो हर founder, creator, और working professional की life को directly affect करता है।
+      हम अक्सर सोचते हैं कि बड़ी success रातों-रात मिल जाती है, लेकिन reality में हर breakthrough के पीछे सैकड़ों quiet days होते हैं जब कोई देख नहीं रहा होता।
+      In this breakdown, we will look at three practical frameworks: first, how to audit your daily energy; second, how to build high-leverage distribution; and third, why compounding trust matters more than short-term viral attention.

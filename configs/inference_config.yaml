@@ -1,0 +1,36 @@
+# Inference, long-form synthesis, and API serving configuration
+
+model:
+  base_model_id: "openbmb/VoxCPM2"
+  lora_checkpoint_path: "checkpoints/voxcpm2_raj_lora/latest"
+  device: "auto"
+  optimize: true
+  load_denoiser: false
+  sample_rate: 48000
+  cfg_value: 2.0
+  inference_timesteps: 10
+  retry_badcase: true
+  default_seed: 42
+
+reference:
+  # Canonical Raj Shamani anchor clip + transcript populated during dataset curation
+  prompt_wav_path: "dataset/processed/anchor_ref.wav"
+  prompt_text: ""
+  reference_wav_path: "dataset/processed/anchor_ref.wav"
+
+long_form:
+  max_chars_per_chunk: 260
+  target_chars_per_chunk: 180
+  sentence_pause_ms: 280
+  paragraph_pause_ms: 650
+  crossfade_ms: 25
+  target_lufs: -16.0
+  peak_limit_db: -1.0
+  default_speed: 1.0
+
+export:
+  output_dir: "outputs"
+  supported_formats:
+    - "wav"
+    - "mp3"
+  mp3_bitrate: "192k"
