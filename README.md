@@ -123,11 +123,23 @@ Open `http://localhost:8000` in your browser.
 docker compose up --build
 ```
 
-### 3. Run Automated Tests
+---
+
+## Automated Testing (`pytest`)
+
+Run the full automated test suite from the repository root:
+
 ```powershell
 python -m pytest tests -q
 ```
-Verified output: `23 passed` covering data collection, audio filtering, transcription confidence gating, session-isolated splits, long-form chunking/export, Colab notebook guardrails, Lightning MCP server, and FastAPI lifecycle endpoints.
+
+Verified result: **`23 passed`** across three core areas:
+
+| Test Area | Test Modules | Verified Coverage |
+|---|---|---|
+| **Audio Curation & Dataset Pipeline** | [`test_data_collection.py`](tests/test_data_collection.py), [`test_audio_processing.py`](tests/test_audio_processing.py), [`test_transcription_and_splits.py`](tests/test_transcription_and_splits.py) | Source manifest validation, audio quality/SNR/clipping filtering, transcription confidence gating, and zero-leakage session-isolated splits. |
+| **Inference Pipelines** | [`test_longform.py`](tests/test_longform.py) | Paragraph/sentence-bounded chunking, crossfaded pause stitching, `-16.0 LUFS` mastering, and WAV/MP3 export. |
+| **FastAPI Endpoints & Tooling** | [`test_api.py`](tests/test_api.py), [`test_colab_notebook.py`](tests/test_colab_notebook.py), [`test_lightning_mcp_server.py`](tests/test_lightning_mcp_server.py) | FastAPI synthesis/job lifecycle endpoints, Colab training notebook guardrails, and Lightning MCP server integration. |
 
 ---
 
