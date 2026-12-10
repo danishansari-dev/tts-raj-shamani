@@ -76,10 +76,11 @@ tts-raj-shamani/
 ├── docs/                     # Architecture, dataset pipeline, deployment, and licensing guides
 ├── experiments/              # Dataset stats, baseline & LoRA metrics, 14 LoRA WAVs, and MOS sheet
 ├── frontend/                 # React 18 + TypeScript + Vite + Tailwind CSS Studio UI
-├── notebooks/                # 17-section Google Colab master training & evaluation notebook
+├── notebooks/                # Colab master training notebook + Kaggle GPU worker & batch notebooks
 ├── research/                 # Model selection, dataset, evaluation, and training reports + plots
+├── scripts/                  # PowerShell automation (kaggle_runner.ps1 for worker/batch jobs)
 ├── src/
-│   ├── api/                  # FastAPI endpoints (/health, /synthesize, /jobs, /experiments/summary)
+│   ├── api/                  # FastAPI endpoints (/health, /synthesize, /jobs, /worker/connect, /experiments/summary) + gpu_worker.py
 │   ├── audio_processing/     # Loudness normalization, VAD segmentation, SNR/clipping filters
 │   ├── data_collection/      # Authorized RSS/audio discovery, validation, and extraction
 │   ├── dataset_validation/   # Session-isolated splits & EDA visualization scripts
@@ -115,7 +116,7 @@ uvicorn src.api.app:app --host 0.0.0.0 --port 8000
 ```
 Open `http://localhost:8000` in your browser.
 
-> **Note on Inference Hardware:** Running local neural synthesis requires a CUDA GPU with `voxcpm` installed (`pip install voxcpm`). On CPU-only laptops, set `TTS_REMOTE_WORKER_URL` to point the Studio API to a remote Colab/cloud GPU worker.
+> **Note on Inference Hardware:** Running local neural synthesis requires a CUDA GPU with `voxcpm` installed (`pip install voxcpm`). On CPU-only laptops, launch the remote GPU worker (`src/api/gpu_worker.py`) on Kaggle/Colab via [`notebooks/kaggle_worker/Kaggle_GPU_TTS_Worker.ipynb`](notebooks/kaggle_worker/Kaggle_GPU_TTS_Worker.ipynb) (or `.\scripts\kaggle_runner.ps1 -Action push-worker`) and connect it at runtime in the Studio UI or via `POST /worker/connect` / `TTS_REMOTE_WORKER_URL`.
 
 ### 2. Docker Compose
 ```powershell
